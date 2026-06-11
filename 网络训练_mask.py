@@ -22,12 +22,11 @@ transform = transforms.Compose([
     transforms.ToTensor(),         # 转换为张量
     transforms.Normalize(mean=[0.5], std=[0.5])  # 标准化（单通道）
 ])
-image_N=8000
-n=image_N
+
 # 加载图片路径和标签
-root_dir = 'E:/fmy/paper/communication2/data/PCA/mask'
-labels = np.load('E:/fmy/paper/communication2/data/PCA/label.npy')  # 假设标签存储在labels.npy中
-labels=labels[0:image_N]
+root_dir = 'mask'
+labels = np.load('label.npy')  # 假设标签存储在labels.npy中
+
 
 class CustomDataset(torch.utils.data.Dataset):
     def __init__(self, root_dir, labels, transform=None, n=None):
@@ -105,7 +104,7 @@ val_accuracies = []
 test_accuracies = []
 
 # 训练模型
-num_epochs = 20
+num_epochs = 100
 train_loss = []
 val_loss = []
 for epoch in range(num_epochs):
@@ -167,26 +166,6 @@ for epoch in range(num_epochs):
     test_accuracies.append(test_accuracy)
 
     print(f'Test Accuracy: {test_accuracy:.2f}%')
-
-# 绘制准确率曲线
-plt.figure(figsize=(10, 6))
-plt.plot(range(1, num_epochs + 1), train_accuracies, 'r', label='Training Accuracy')
-plt.plot(range(1, num_epochs + 1), val_accuracies, 'g', label='Validation Accuracy')
-plt.plot(range(1, num_epochs + 1), test_accuracies, 'b', label='Test Accuracy')
-plt.title('Training, Validation, and Test Accuracy')
-plt.xlabel('Epochs')
-plt.ylabel('Accuracy (%)')
-plt.legend()
-plt.grid(True)
-plt.savefig('accuracy_curves.png')
-plt.show()
-
-# 保存准确率和损失数据
-np.savetxt("train_accuracies.txt", np.array(train_accuracies))
-np.savetxt("val_accuracies.txt", np.array(val_accuracies))
-np.savetxt("test_accuracies.txt", np.array(test_accuracies))
-np.savetxt("train_loss.txt", np.array(train_loss))
-np.savetxt("val_loss.txt", np.array(val_loss))
 
 # 保存模型权重
 torch.save(model.state_dict(), 'model_weights.pth')
