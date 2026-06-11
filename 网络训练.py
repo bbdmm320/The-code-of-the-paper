@@ -26,9 +26,8 @@ transform = transforms.Compose([
 ])
 
 # 加载图片路径和标签
-root_dir = r'e:\fmy\paper\communication2\c2\image\Supplementary\network\speckle\image'
-labels = np.load(r'e:\fmy\paper\communication2\c2\data\PCA\label.npy')  # 假设标签存储在labels.npy中
-##labels=labels[0:8000]
+root_dir = r'image'
+labels = np.load(r'label.npy')  # 假设标签存储在labels.npy中
 
 class CustomDataset(torch.utils.data.Dataset):
     def __init__(self, root_dir, labels, transform=None, n=None):
@@ -169,39 +168,9 @@ for epoch in range(num_epochs):
     test_accuracies.append(test_accuracy)
 
     print(f'Test Accuracy: {test_accuracy:.2f}%')
-
-# 绘制准确率曲线
-import matplotlib.pyplot as plt
-
-# 绘制准确率曲线
-epochs = range(1, num_epochs + 1)
-
-plt.figure(figsize=(10, 6))
-plt.plot(epochs, train_accuracies, 'r', label='Training Accuracy')
-plt.plot(epochs, val_accuracies, 'g', label='Validation Accuracy')
-plt.plot(epochs, test_accuracies, 'b', label='Test Accuracy')
-
-plt.title('Training, Validation, and Test Accuracy')
-plt.xlabel('Epochs')
-plt.ylabel('Accuracy (%)')
-plt.legend()
-plt.grid(True)
-
-# 保存图像
-save_path = 'accuracy_curves.png'  # 指定保存路径
-plt.savefig(save_path)
-print(f'Accuracy curves saved to {save_path}')
-np.savetxt("train_accuracies.txt",np.array(train_accuracies))
-np.savetxt("val_accuracies.txt",np.array(val_accuracies))
-np.savetxt("test_accuracies.txt",np.array(test_accuracies))
-np.savetxt("train_accuracies.txt",np.array(train_accuracies))
-np.savetxt("train_loss.txt",np.array(train_loss))
-np.savetxt("val_loss.txt",np.array(test_loss))
 # 指定保存路径
 model_save_path = 'model_weights.pth'
 
 # 保存模型权重
 torch.save(model.state_dict(), model_save_path)
-print(f'Model weights saved to {model_save_path}')
-# 显示图像
-plt.show()
+
